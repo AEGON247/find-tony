@@ -59,3 +59,7 @@ docker compose up --build
 Compose serves port 3000. Override the host-facing port with `PORT` if needed. Community places, custom tags, and report records persist in the `find-tony-data` volume at `/app/data`. To enable optional providers, set `FOURSQUARE_SERVICE_KEY` and/or `EVENTBRITE_API_KEY` in the environment used by Docker Compose. Copying `.env.example` to `.env` is a convenient local setup; provide valid provider credentials there if required.
 
 For Zenith, deploy the Dockerfile with HTTP port 3000, forward `/` to the app, and configure `GET /healthz` as the health probe. Provider credentials are optional; configure the relevant server-side environment variables for Foursquare or Eventbrite if using those providers. Mount persistent storage at `/app/data` for community places, shared tags, and report records.
+
+## Weeny Cloud
+
+[Deploy Find Tony on Weeny Cloud](https://weeny.cloud/deploy/find-tony) to open the map over private HTTPS. The deployment keeps community places and tags on disk and leaves Foursquare and Eventbrite credentials optional. See the [Docker setup guide](https://weeny.cloud/recipes/find-tony) for the persistent mount and first-run instructions.
